@@ -25,9 +25,9 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
-// Replace with your secure keys - these would normally be environment variables
-const OCR_API_KEY = "K89469803888957"
-const GEMINI_API_KEY = "AIzaSyBGR9Y2TgP8nt2KYrPdbJ5BAA-WGE_bGyk"
+// API Keys from environment variables
+const OCR_API_KEY = process.env.NEXT_PUBLIC_OCR_API_KEY || ""
+const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY || ""
 
 interface NoteItem {
   type: string

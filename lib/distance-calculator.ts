@@ -4,6 +4,7 @@ export function calculateDistance(
   userLng: number,
   collegeLat: number,
   collegeLng: number,
+  allowedDistanceMeters: number = 550,
 ) {
   const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
@@ -19,15 +20,16 @@ export function calculateDistance(
       Math.sin(dLng / 2);
 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  const distanceInMeters = earthRadius * c;
+  const distanceInMeters = Math.round(earthRadius * c);
 
-  const isWithinRange = distanceInMeters <= 550; // Allow a buffer of 50 meters
+  const isWithinRange = distanceInMeters <= allowedDistanceMeters;
 
   console.log("User Latitude:", userLat);
   console.log("User Longitude:", userLng);
   console.log("College Latitude:", collegeLat);
   console.log("College Longitude:", collegeLng);
   console.log("Calculated Distance (meters):", distanceInMeters);
+  console.log("Allowed Distance (meters):", allowedDistanceMeters);
   console.log("Is Within Range:", isWithinRange);
 
   return { distanceInMeters, isWithinRange };

@@ -25,9 +25,11 @@ import { calculateDistance } from "@/lib/distance-calculator"
 import { Progress } from "@/components/ui/progress"
 
 const COLLEGE_LOCATION = {
-  latitude: 13.072204074042398,
-  longitude: 77.50754474895987,
+  latitude: Number(process.env.NEXT_PUBLIC_COLLEGE_LATITUDE) || 13.072204074042398,
+  longitude: Number(process.env.NEXT_PUBLIC_COLLEGE_LONGITUDE) || 77.50754474895987,
 }
+
+const ALLOWED_DISTANCE = Number(process.env.NEXT_PUBLIC_ALLOWED_DISTANCE) || 550
 
 export default function Dashboard() {
   const router = useRouter()
@@ -105,6 +107,7 @@ export default function Dashboard() {
           userLng,
           COLLEGE_LOCATION.latitude,
           COLLEGE_LOCATION.longitude,
+          ALLOWED_DISTANCE,
         )
 
         setCurrentLocation({
